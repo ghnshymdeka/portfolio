@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0a0d14;
+    color:#e8ecf4;
+    font-family:'Space Grotesk','Manrope',sans-serif;
+    overflow-x:hidden;
+}
+
+/* VARIABLES */
+:root{
+    --accent:#6cf0c2;
+    --accent-2:#7aa5ff;
+    --accent-3:#b687ff;
+    --glass:rgba(255,255,255,0.05);
+    --border:rgba(255,255,255,0.08);
+    --muted:#9ca7c3;
+}
+
+/* BACKGROUND */
+.hero{
+    min-height:100vh;
+    padding:40px;
+    position:relative;
+}
+
+/* ORBS */
+.orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:0.5;
+}
+.orb1{
+    width:400px;height:400px;
+    background:radial-gradient(circle,var(--accent),transparent);
+    top:-10%;left:-5%;
+}
+.orb2{
+    width:300px;height:300px;
+    background:radial-gradient(circle,var(--accent-2),transparent);
+    bottom:-10%;right:0;
+}
+
+/* NAV */
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-radius:20px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    backdrop-filter:blur(20px);
+}
+
+.nav a{
+    color:#e8ecf4;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    margin-top:50px;
+}
+
+.title h1{
+    font-size:3rem;
+}
+
+.title span{
+    background:linear-gradient(120deg,var(--accent),var(--accent-2),var(--accent-3));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* LAYOUT */
+.resume-container{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:1fr 2fr;
+    gap:30px;
+}
+
+/* LEFT SIDE */
+.sidebar{
+    padding:25px;
+    border-radius:20px;
+    background:var(--glass);
+    border:1px solid var(--border);
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+}
+
+.skill{
+    margin-bottom:15px;
+}
+
+.skill span{
+    display:block;
+    margin-bottom:5px;
+    font-size:14px;
+}
+
+.bar{
+    height:6px;
+    background:#222;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.bar div{
+    height:100%;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+}
+
+/* RIGHT SIDE */
+.content{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.card{
+    padding:25px;
+    border-radius:20px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 30px rgba(108,240,194,0.2);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card span{
+    font-size:13px;
+    color:var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .resume-container{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+    <!-- ORBS -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <!-- NAV -->
+    <div class="nav">
+        <h2>Ghanashyam</h2>
+        <div>
+            <a href="myportfolio.html">Home</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="resume.html">Resume</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- TITLE -->
+    <div class="title">
+        <h1>My <span>Resume</span></h1>
+        <p style="color:var(--muted); margin-top:10px;">
+            Skills, experience & creative journey
+        </p>
+    </div>
+
+    <!-- MAIN -->
+    <div class="resume-container">
+
+        <!-- LEFT -->
+        <div class="sidebar">
+            <h3>Skills</h3>
+
+            <div class="skill">
+                <span>Photoshop</span>
+                <div class="bar"><div style="width:90%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>After Effects</span>
+                <div class="bar"><div style="width:85%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>Blender</span>
+                <div class="bar"><div style="width:80%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>UI/UX</span>
+                <div class="bar"><div style="width:75%"></div></div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="content">
+
+            <div class="card">
+                <h3>Graphic Designer</h3>
+                <span>2023 - Present</span>
+                <p>Working on branding, social media creatives, and visual storytelling.</p>
+            </div>
+
+            <div class="card">
+                <h3>3D Artist</h3>
+                <span>2022 - Present</span>
+                <p>Creating cinematic 3D renders and animations using Blender.</p>
+            </div>
+
+            <div class="card">
+                <h3>Motion Designer</h3>
+                <span>2021 - Present</span>
+                <p>Designing engaging motion graphics and video edits.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

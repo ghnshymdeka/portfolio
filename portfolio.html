@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0a0d14;
+    color:#e8ecf4;
+    font-family:'Space Grotesk','Manrope',sans-serif;
+    overflow-x:hidden;
+}
+
+/* VARIABLES */
+:root{
+    --accent:#6cf0c2;
+    --accent-2:#7aa5ff;
+    --accent-3:#b687ff;
+    --glass:rgba(255,255,255,0.05);
+    --border:rgba(255,255,255,0.08);
+    --muted:#9ca7c3;
+}
+
+/* BACKGROUND */
+.hero{
+    min-height:100vh;
+    position:relative;
+    padding:40px;
+}
+
+/* ORBS */
+.orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:0.5;
+    pointer-events:none;
+}
+.orb1{
+    width:400px;height:400px;
+    background:radial-gradient(circle,var(--accent),transparent);
+    top:-10%;left:-5%;
+}
+.orb2{
+    width:300px;height:300px;
+    background:radial-gradient(circle,var(--accent-2),transparent);
+    bottom:-10%;right:0;
+}
+.orb3{
+    width:350px;height:350px;
+    background:radial-gradient(circle,var(--accent-3),transparent);
+    top:40%;right:10%;
+}
+
+/* NAV */
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-radius:20px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    backdrop-filter:blur(20px);
+    position:relative;
+    z-index:2;
+}
+
+.nav a{
+    color:#e8ecf4;
+    margin-left:20px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.nav a:hover{
+    color:var(--accent);
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    margin-top:60px;
+    position:relative;
+    z-index:1;
+}
+
+.title h1{
+    font-size:3rem;
+}
+
+.title span{
+    background:linear-gradient(120deg,var(--accent),var(--accent-2),var(--accent-3));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* SECTION */
+.section{
+    margin-top:80px;
+    position:relative;
+    z-index:1;
+}
+
+.section-header{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-bottom:30px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--border);
+}
+
+.section-badge{
+    padding:8px 18px;
+    border-radius:50px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    backdrop-filter:blur(20px);
+    font-size:13px;
+    color:var(--accent);
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.section-title{
+    font-size:2rem;
+    font-weight:700;
+}
+
+.section-title span{
+    background:linear-gradient(120deg,var(--accent),var(--accent-2),var(--accent-3));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.section-sub{
+    color:var(--muted);
+    font-size:14px;
+    margin-left:auto;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    transition:0.4s;
+}
+
+/* IMAGE */
+.card img,
+.card video{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    transition:0.5s;
+    display:block;
+}
+
+/* OVERLAY */
+.overlay{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:20px;
+    background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);
+    opacity:0;
+    transition:0.4s;
+}
+
+/* HOVER */
+.card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 0 40px rgba(108,240,194,0.2);
+}
+
+.card:hover img,
+.card:hover video{
+    transform:scale(1.1);
+}
+
+.card:hover .overlay{
+    opacity:1;
+}
+
+.overlay h3{
+    margin-bottom:5px;
+}
+
+.overlay p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* PLACEHOLDER CARD */
+.placeholder-card{
+    background:var(--glass);
+    border:1px dashed var(--border);
+    border-radius:20px;
+    height:240px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    transition:0.4s;
+}
+
+.placeholder-card:hover{
+    border-color:var(--accent);
+    background:rgba(108,240,194,0.05);
+}
+
+.placeholder-card .ico{
+    font-size:40px;
+    margin-bottom:10px;
+    opacity:0.5;
+}
+
+.placeholder-card h4{
+    color:var(--accent);
+    margin-bottom:5px;
+}
+
+.placeholder-card p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* SUB GRID HEADING */
+.subgrid-heading{
+    font-size:1.1rem;
+    color:var(--accent-2);
+    margin:30px 0 15px 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.subgrid-heading::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--accent-2);
+}
+
+/* RESPONSIVE */
+@media (max-width:600px){
+    .section-header{
+        flex-wrap:wrap;
+    }
+    .section-sub{
+        margin-left:0;
+        width:100%;
+    }
+    .title h1{
+        font-size:2rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+    <!-- ORBS -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <!-- NAV -->
+    <div class="nav">
+        <h2>Ghanashyam</h2>
+        <div>
+            <a href="myportfolio.html">Home</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="resume.html">Resume</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- TITLE -->
+    <div class="title">
+        <h1>My <span>Work</span></h1>
+        <p style="color:var(--muted); margin-top:10px;">
+            A collection of my creative projects across Photoshop, Illustrator, and 3D
+        </p>
+    </div>
+
+    <!-- ============================= -->
+    <!-- PHOTOSHOP SECTION -->
+    <!-- ============================= -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-badge">01</span>
+            <h2 class="section-title">Photoshop <span>Works</span></h2>
+            <span class="section-sub">Photo manipulation · Posters · Digital art</span>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <img src="Assets/Photoshop/Project%20Hail%20Mary.png" alt="Project Hail Mary">
+                <div class="overlay">
+                    <h3>Movie Poster</h3>
+                    <p>Cinematic Design</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Magh%20Bihu2.jpg" alt="Magh Bihu">
+                <div class="overlay">
+                    <h3>Cultural Poster</h3>
+                    <p>Assamese Heritage</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Brahmaputra.png" alt="Brahmaputra">
+                <div class="overlay">
+                    <h3>Photo Manipulation</h3>
+                    <p>Scenic Composition</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Bridge.png" alt="Bridge">
+                <div class="overlay">
+                    <h3>Photo Manipulation</h3>
+                    <p>Urban Scene</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Cars.png" alt="Cars">
+                <div class="overlay">
+                    <h3>Photo Manipulation</h3>
+                    <p>Automotive Composite</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Summer%20vacation.jpg" alt="Summer Vacation">
+                <div class="overlay">
+                    <h3>Photo Manipulation</h3>
+                    <p>Themed Composition</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Photo%20Manipulation%20Drink.jpg" alt="Photo Manipulation Drink">
+                <div class="overlay">
+                    <h3>Photo Manipulation</h3>
+                    <p>Product Style</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Product%20Design%20Perfume%20Bottle.jpg" alt="Perfume Bottle">
+                <div class="overlay">
+                    <h3>Product Design</h3>
+                    <p>Packaging Concept</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Christmas%20Flyer%20Final.jpg" alt="Christmas Flyer">
+                <div class="overlay">
+                    <h3>Flyer Design</h3>
+                    <p>Seasonal Campaign</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Maac%20Fynal%20.jpg" alt="MAAC Poster">
+                <div class="overlay">
+                    <h3>Poster Design</h3>
+                    <p>Institutional Branding</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Giggle%20Poster.jpg" alt="Giggle Poster">
+                <div class="overlay">
+                    <h3>Poster Design</h3>
+                    <p>Creative Concept</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Yoga%20Vector%20art%20poster.jpg" alt="Yoga Vector Art Poster">
+                <div class="overlay">
+                    <h3>Vector Art Poster</h3>
+                    <p>Lifestyle Design</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Vector%20art%20%26%20Referance.jpg" alt="Vector Art and Reference">
+                <div class="overlay">
+                    <h3>Vector Art</h3>
+                    <p>Reference Study</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Hiya.jpg" alt="Hiya">
+                <div class="overlay">
+                    <h3>Portrait Design</h3>
+                    <p>Stylized Edit</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Naga%20Man.jpg" alt="Naga Man">
+                <div class="overlay">
+                    <h3>Portrait Art</h3>
+                    <p>Cultural Subject</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/courage%20the%20Couwardly%20dog.jpg" alt="Courage the Cowardly Dog">
+                <div class="overlay">
+                    <h3>Character Art</h3>
+                    <p>Fan Tribute</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Brkdown%20digital%20art.jpg" alt="Breakdown Digital Art">
+                <div class="overlay">
+                    <h3>Digital Art</h3>
+                    <p>Breakdown Series</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Collage.jpg" alt="Collage">
+                <div class="overlay">
+                    <h3>Photo Collage</h3>
+                    <p>Mixed Media</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Photoshop/Miscellaneous.jpg" alt="Miscellaneous">
+                <div class="overlay">
+                    <h3>Digital Art</h3>
+                    <p>Mixed Studies</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- ILLUSTRATOR SECTION -->
+    <!-- ============================= -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-badge">02</span>
+            <h2 class="section-title">Illustrator <span>Works</span></h2>
+            <span class="section-sub">Vector art · Illustration</span>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <img src="Assets/Illustrator/independence%20day-01.png" alt="Independence Day">
+                <div class="overlay">
+                    <h3>Vector Poster</h3>
+                    <p>National Theme</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Assets/Illustrator/Scenery-01.jpg" alt="Scenery">
+                <div class="overlay">
+                    <h3>Vector Scenery</h3>
+                    <p>Landscape Illustration</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- 3D / BLENDER SECTION -->
+    <!-- ============================= -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-badge">03</span>
+            <h2 class="section-title">3D <span>& Blender</span></h2>
+            <span class="section-sub">Renders · Motion · Animation</span>
+        </div>
+
+        <!-- 3D IMAGES SUBSECTION -->
+        <h3 class="subgrid-heading">Renders & Stills</h3>
+        <div class="grid">
+
+            <div class="placeholder-card">
+                <div class="ico">🎨</div>
+                <h4>Add Your Renders</h4>
+                <p>Drop .jpg / .png files into Assets/3D/</p>
+            </div>
+
+            <div class="placeholder-card">
+                <div class="ico">✨</div>
+                <h4>Coming Soon</h4>
+                <p>3D stills will appear here</p>
+            </div>
+
+            <div class="placeholder-card">
+                <div class="ico">🧊</div>
+                <h4>Coming Soon</h4>
+                <p>3D stills will appear here</p>
+            </div>
+
+        </div>
+
+        <!-- 3D VIDEOS SUBSECTION -->
+        <h3 class="subgrid-heading">Motion & Animation</h3>
+        <div class="grid">
+
+            <div class="placeholder-card">
+                <div class="ico">🎬</div>
+                <h4>Add Your Videos</h4>
+                <p>Drop .mp4 / .webm files into Assets/3D/</p>
+            </div>
+
+            <div class="placeholder-card">
+                <div class="ico">🌀</div>
+                <h4>Coming Soon</h4>
+                <p>Animation reels will appear here</p>
+            </div>
+
+            <div class="placeholder-card">
+                <div class="ico">⚡</div>
+                <h4>Coming Soon</h4>
+                <p>Motion graphics will appear here</p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

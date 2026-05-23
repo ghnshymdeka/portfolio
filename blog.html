@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BASE */
+body{
+    background:#0a0d14;
+    color:#e8ecf4;
+    font-family:'Space Grotesk','Manrope',sans-serif;
+    overflow-x:hidden;
+}
+
+/* VARIABLES */
+:root{
+    --accent:#6cf0c2;
+    --accent-2:#7aa5ff;
+    --accent-3:#b687ff;
+    --glass:rgba(255,255,255,0.05);
+    --border:rgba(255,255,255,0.08);
+    --muted:#9ca7c3;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    padding:40px;
+    position:relative;
+}
+
+/* ORBS */
+.orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:0.5;
+}
+.orb1{
+    width:400px;height:400px;
+    background:radial-gradient(circle,var(--accent),transparent);
+    top:-10%;left:-5%;
+}
+.orb2{
+    width:300px;height:300px;
+    background:radial-gradient(circle,var(--accent-2),transparent);
+    bottom:-10%;right:0;
+}
+
+/* NAV */
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-radius:20px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    backdrop-filter:blur(20px);
+}
+
+.nav a{
+    color:#e8ecf4;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    margin-top:50px;
+}
+
+.title h1{
+    font-size:3rem;
+}
+
+.title span{
+    background:linear-gradient(120deg,var(--accent),var(--accent-2),var(--accent-3));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* GRID */
+.blog-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+/* CARD */
+.blog-card{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+    cursor:pointer;
+}
+
+/* IMAGE */
+.blog-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+/* CONTENT */
+.blog-content{
+    padding:20px;
+}
+
+.blog-content h3{
+    margin-bottom:10px;
+}
+
+.blog-content p{
+    font-size:14px;
+    color:var(--muted);
+}
+
+/* HOVER EFFECT */
+.blog-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 40px rgba(108,240,194,0.2);
+}
+
+.blog-card:hover img{
+    transform:scale(1.1);
+}
+
+/* BUTTON */
+.read-more{
+    display:inline-block;
+    margin-top:15px;
+    font-size:14px;
+    color:var(--accent);
+    text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .title h1{
+        font-size:2.2rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+    <!-- ORBS -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <!-- NAV -->
+    <div class="nav">
+        <h2>Ghanashyam</h2>
+        <div>
+            <a href="myportfolio.html">Home</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="resume.html">Resume</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- TITLE -->
+    <div class="title">
+        <h1>My <span>Blog</span></h1>
+        <p style="color:var(--muted); margin-top:10px;">
+            Thoughts, ideas & creative insights
+        </p>
+    </div>
+
+    <!-- BLOG GRID -->
+    <div class="blog-grid">
+
+        <div class="blog-card">
+            <img src="Assets/blog1.jpg">
+            <div class="blog-content">
+                <h3>Designing with Emotion</h3>
+                <p>How storytelling makes your designs more powerful and engaging.</p>
+                <a href="#" class="read-more">Read More →</a>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <img src="Assets/blog2.jpg">
+            <div class="blog-content">
+                <h3>My Blender Workflow</h3>
+                <p>A breakdown of how I create cinematic 3D visuals.</p>
+                <a href="#" class="read-more">Read More →</a>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <img src="Assets/blog3.jpg">
+            <div class="blog-content">
+                <h3>Color & Mood in Design</h3>
+                <p>Understanding how colors influence user emotions.</p>
+                <a href="#" class="read-more">Read More →</a>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <img src="Assets/blog4.jpg">
+            <div class="blog-content">
+                <h3>Motion Graphics Basics</h3>
+                <p>Tips to improve your animation workflow.</p>
+                <a href="#" class="read-more">Read More →</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

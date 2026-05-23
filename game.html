@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ultimate Retro Shooter FIXED</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;overflow:hidden;font-family:Arial}
+
+#game{
+ width:100vw;height:100vh;
+ position:relative;
+ overflow:hidden;
+ background:#050818;
+}
+
+/* Stars */
+#stars,#stars2,#stars3{
+ position:absolute;inset:0;
+ z-index:0;
+}
+#stars{
+ background:radial-gradient(#fff 1px,transparent 1px);
+ background-size:200px 200px;
+ animation:move 20s linear infinite;
+}
+#stars2{
+ background:radial-gradient(#0ff 1px,transparent 1px);
+ background-size:300px 300px;
+ animation:move 35s linear infinite;
+ opacity:.7;
+}
+#stars3{
+ background:radial-gradient(#f0f 1px,transparent 1px);
+ background-size:400px 400px;
+ animation:move 50s linear infinite;
+ opacity:.5;
+}
+@keyframes move{
+ from{transform:translateY(0)}
+ to{transform:translateY(1000px)}
+}
+
+/* HUD */
+#hud{
+ position:absolute;
+ top:10px;left:10px;
+ color:#0ff;
+ z-index:10;
+ font-size:20px;
+}
+
+/* Player */
+#player{
+ position:absolute;
+ bottom:120px;
+ font-size:100px;
+ z-index:5;
+}
+
+/* Enemy + Boss */
+.enemy{position:absolute;font-size:80px}
+.boss{position:absolute;font-size:160px;display:none}
+
+/* Bullets */
+.bullet,.enemyBullet{
+ position:absolute;
+ width:8px;height:20px;
+ border-radius:4px;
+ z-index:5;
+}
+.bullet{background:#ff0}
+.enemyBullet{background:red}
+
+/* Controls */
+.ctrl{
+ position:absolute;
+ bottom:30px;
+ width:70px;height:70px;
+ border-radius:50%;
+ background:#ffffff22;
+ color:#fff;
+ font-size:30px;
+ border:none;
+ z-index:20;
+}
+#left{left:20px}
+#right{left:100px}
+#fire{right:20px}
+@media(min-width:769px){.ctrl{display:none}}
+
+/* Overlay */
+#overlay{
+ position:absolute;inset:0;
+ background:#000d;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ color:#fff;
+ z-index:50;
+ font-size:40px;
+}
+
+#restartBtn{
+ margin-top:20px;
+ padding:12px 25px;
+ font-size:20px;
+ border:none;
+ border-radius:10px;
+ background:#0ff;
+ cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<div id="game">
+
+<div id="stars"></div>
+<div id="stars2"></div>
+<div id="stars3"></div>
+
+<div id="hud">Score:0 | Lives:5</div>
+
+<div id="player">🛸</div>
+<div id="boss" class="boss">👹</div>
+
+<button id="left" class="ctrl">⬅</button>
+<button id="right" class="ctrl">➡</button>
+<button id="fire" class="ctrl">🔥</button>
+
+<div id="overlay">
+ <div id="endText"></div>
+ <button id="restartBtn" onclick="location.reload()">Restart</button>
+</div>
+
+</div>
+
+<script>
+const game=document.getElementById("game");
+const player=document.getElementById("player");
+const hud=document.getElementById("hud");
+const overlay=document.getElementById("overlay");
+const endText=document.getElementById("endText");
+const boss=document.getElementById("boss");
+
+let x=window.innerWidth/2;
+let score=0,lives=5;
+let bullets=[],enemies=[],enemyBullets=[];
+let keys={l:false,r:false,f:false};
+let lastShot=0;
+
+let bossMode=false;
+let bossX=200;
+let bossHP=300;
+let playerHP=100;
+let gameOver=false;
+
+/* AUDIO (simple safe) */
+let ctx;
+function audio(){
+ if(ctx) return;
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+}
+
+function tone(f,d){
+ if(!ctx)return;
+ let o=ctx.createOscillator();
+ let g=ctx.createGain();
+ o.connect(g);g.connect(ctx.destination);
+ o.frequency.value=f;
+ o.start();
+ g.gain.value=0.05;
+ g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+d/1000);
+ o.stop(ctx.currentTime+d/1000);
+}
+
+function shootSFX(){tone(800,80)}
+function hitSFX(){tone(200,120)}
+
+function shoot(){
+ if(Date.now()-lastShot<200)return;
+ lastShot=Date.now();
+ shootSFX();
+
+ let b=document.createElement("div");
+ b.className="bullet";
+ b.style.left=x+40+"px";
+ b.style.top=window.innerHeight-180+"px";
+ game.appendChild(b);
+ bullets.push(b);
+}
+
+/* spawn enemies */
+setInterval(()=>{
+ if(gameOver||bossMode)return;
+ let e=document.createElement("div");
+ e.className="enemy";
+ e.textContent="👾";
+ e.style.left=Math.random()*window.innerWidth+"px";
+ e.style.top="0px";
+ game.appendChild(e);
+ enemies.push(e);
+},1500);
+
+/* boss attack */
+let bossShootLoop;
+
+function startBoss(){
+ bossMode=true;
+ boss.style.display="block";
+ bossShootLoop=setInterval(()=>{
+  let b=document.createElement("div");
+  b.className="enemyBullet";
+  b.style.left=bossX+"px";
+  b.style.top="150px";
+  game.appendChild(b);
+  enemyBullets.push(b);
+ },900);
+}
+
+/* end game */
+function endGame(txt){
+ gameOver=true;
+ overlay.style.display="flex";
+ endText.textContent=txt;
+ clearInterval(bossShootLoop);
+}
+
+/* update loop */
+function update(){
+
+ if(gameOver) return;
+
+ if(keys.l) x-=6;
+ if(keys.r) x+=6;
+
+ x=Math.max(0,Math.min(window.innerWidth-100,x));
+ player.style.left=x+"px";
+
+ if(keys.f) shoot();
+
+ /* bullets */
+ for(let i=bullets.length-1;i>=0;i--){
+  let b=bullets[i];
+  let y=parseInt(b.style.top)-10;
+  b.style.top=y+"px";
+  if(y<0){b.remove();bullets.splice(i,1);}
+ }
+
+ /* enemies */
+ for(let i=enemies.length-1;i>=0;i--){
+  let e=enemies[i];
+  let y=parseInt(e.style.top)+3;
+  e.style.top=y+"px";
+
+  if(y>window.innerHeight){
+   lives--;
+   hud.textContent=`Score:${score} | Lives:${lives}`;
+   e.remove();enemies.splice(i,1);
+   if(lives<=0) endGame("GAME OVER");
+  }
+
+  for(let j=bullets.length-1;j>=0;j--){
+   let b=bullets[j];
+   let ex=parseInt(e.style.left);
+   let bx=parseInt(b.style.left);
+   let by=parseInt(b.style.top);
+
+   if(bx>ex&&bx<ex+60&&by<y+60){
+    hitSFX();
+    e.remove();b.remove();
+    enemies.splice(i,1);
+    bullets.splice(j,1);
+    score+=10;
+    hud.textContent=`Score:${score} | Lives:${lives}`;
+
+    if(score>=100 && !bossMode) startBoss();
+   }
+  }
+ }
+
+ /* boss */
+ if(bossMode){
+  bossX+=3;
+  if(bossX>window.innerWidth-200) bossX=0;
+  boss.style.left=bossX+"px";
+
+  for(let i=bullets.length-1;i>=0;i--){
+   let b=bullets[i];
+   let bx=parseInt(b.style.left);
+   let by=parseInt(b.style.top);
+
+   if(bx>bossX&&bx<bossX+150&&by<200){
+    bossHP--;
+    b.remove();bullets.splice(i,1);
+
+    if(bossHP<=0) endGame("YOU WIN!");
+   }
+  }
+ }
+
+ /* enemy bullets */
+ for(let i=enemyBullets.length-1;i>=0;i--){
+  let eb=enemyBullets[i];
+  let y=parseInt(eb.style.top)+6;
+  eb.style.top=y+"px";
+
+  if(y>window.innerHeight){
+   eb.remove();enemyBullets.splice(i,1);
+  }
+
+  if(y>window.innerHeight-220 && parseInt(eb.style.left)>x && parseInt(eb.style.left)<x+80){
+   playerHP-=10;
+   eb.remove();enemyBullets.splice(i,1);
+
+   if(playerHP<=0) endGame("BOSS WINS");
+  }
+ }
+
+ requestAnimationFrame(update);
+}
+update();
+
+/* controls */
+document.addEventListener("keydown",e=>{
+ audio();
+ if(e.key==="ArrowLeft")keys.l=true;
+ if(e.key==="ArrowRight")keys.r=true;
+ if(e.code==="Space")keys.f=true;
+});
+document.addEventListener("keyup",e=>{
+ if(e.key==="ArrowLeft")keys.l=false;
+ if(e.key==="ArrowRight")keys.r=false;
+ if(e.code==="Space")keys.f=false;
+});
+
+left.onmousedown=()=>{audio();keys.l=true}
+right.onmousedown=()=>{audio();keys.r=true}
+fire.onmousedown=()=>{audio();keys.f=true}
+
+left.onmouseup=()=>keys.l=false
+right.onmouseup=()=>keys.r=false
+fire.onmouseup=()=>keys.f=false
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
